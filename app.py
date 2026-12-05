@@ -8,10 +8,7 @@ import streamlit as st
 
 st.set_page_config(page_title="Airbnb à Paris", layout="wide")
 
-fichier = Path(os.environ.get(
-    "AIRBNB_LISTINGS",
-    "/content/drive/MyDrive/data_airbnb/listings_propre.parquet",
-))
+fichier = Path(__file__).resolve().parent / "listings_propre.parquet"
 
 @st.cache_data
 def charger_annonces(chemin, modification):
